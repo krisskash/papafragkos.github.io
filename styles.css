@@ -166,6 +166,7 @@ body::before {
         radial-gradient(ellipse 1000px 200px at 50% 20%, rgba(34, 197, 94, 0.12) 0%, transparent 60%),
         radial-gradient(ellipse 400px 600px at 10% 80%, rgba(16, 185, 129, 0.1) 0%, transparent 50%);
     animation: floatElements 30s ease-in-out infinite;
+    transform-origin: 50% 100%; /* grow upwards only, so the page never extends below the footer */
     z-index: -2;
     pointer-events: none;
 }
