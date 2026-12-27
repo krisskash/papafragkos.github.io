@@ -304,6 +304,19 @@
                             </div>
                         </div>
                     </div>
+                    <div class="project-card">
+                        <div class="project-image">
+                            <img src="assets/apeiron.jpg" alt="Apeiron Embroidery website" width="384" height="240" loading="lazy" decoding="async">
+                        </div>
+                        <div class="project-content">
+                            <h3 data-en="Apeiron Embroidery" data-gr="Apeiron Embroidery">Apeiron Embroidery</h3>
+                            <p data-en="A live website for Apeiron Embroidery, a logo embroidery and printing workshop in Megara, Greece. Features a searchable catalogue of over 450 garments, fixed-price packages, and a quote request form." data-gr="Ιστοσελίδα σε λειτουργία για την Apeiron Embroidery, εργαστήριο κεντήματος και εκτύπωσης λογοτύπων στα Μέγαρα. Διαθέτει κατάλογο με αναζήτηση για πάνω από 450 ρούχα, πακέτα με σταθερή τιμή και φόρμα αίτησης προσφοράς.">A live website for Apeiron Embroidery, a logo embroidery and printing workshop in Megara, Greece. Features a searchable catalogue of over 450 garments, fixed-price packages, and a quote request form.</p>
+                            <div class="project-links">
+                                <a href="#" class="project-link" data-en="View Project" data-gr="Δείτε το Έργο" onclick="openProjectModal('apeiron')">View Project</a>
+                                <a href="https://apeironemb.gr" class="project-link" target="_blank" rel="noopener noreferrer" data-en="Live Site" data-gr="Site">Live Site</a>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </section>
@@ -394,6 +407,14 @@
                 description: "RogueBlocks is a compact Tetris-style arcade game built in Godot. It starts with familiar 10x20 falling-block gameplay and layers in roguelite upgrade drafting that changes how each run scores, clears, saves, and escalates. The game includes the seven standard tetromino pieces, next-piece preview, ghost piece, score and level tracking, upgrade progress, pause/settings menus, sound effects, custom-drawn visuals, particle effects, screen shake, and a Windows desktop export preset.",
                 descriptionGr: "Το RogueBlocks είναι ένα compact Tetris-style arcade game φτιαγμένο σε Godot. Ξεκινά με κλασικό 10x20 falling-block gameplay και προσθέτει roguelite upgrade drafting που αλλάζει τον τρόπο που κάθε run σκοράρει, καθαρίζει γραμμές, σώζει καταστάσεις και δυσκολεύει. Το παιχνίδι περιλαμβάνει τα επτά κλασικά tetromino pieces, next-piece preview, ghost piece, score και level tracking, upgrade progress, pause/settings menus, sound effects, custom-drawn visuals, particle effects, screen shake και Windows desktop export preset.",
                 githubLink: "https://github.com/krisskash/GDAM_RogueBlocks"
+            },
+            apeiron: {
+                title: "Apeiron Embroidery",
+                titleGr: "Apeiron Embroidery",
+                gif: "assets/apeiron.mp4",
+                description: "Apeiron Embroidery is the website of a logo embroidery and printing workshop in Megara, Greece, that serves businesses, organisations and clubs across Greece and Cyprus. Visitors can see samples of past work, compare fixed-price clothing packages, and browse a catalogue of over 450 garments with search and filters for category, brand and fit. Garments they pick are added to a quote request form, where they choose embroidery or printing, logo position and quantity, and attach their logo files. The site is in Greek and uses a black, silver and gold look based on the company's logo.",
+                descriptionGr: "Η ιστοσελίδα της Apeiron Embroidery, ενός εργαστηρίου κεντήματος και εκτύπωσης λογοτύπων στα Μέγαρα που εξυπηρετεί επιχειρήσεις, οργανισμούς και σωματεία σε όλη την Ελλάδα και την Κύπρο. Οι επισκέπτες μπορούν να δουν δείγματα δουλειάς, να συγκρίνουν πακέτα ένδυσης με σταθερή τιμή και να περιηγηθούν σε κατάλογο με πάνω από 450 ρούχα, με αναζήτηση και φίλτρα για κατηγορία, μάρκα και εφαρμογή. Τα ρούχα που επιλέγουν προστίθενται στη φόρμα προσφοράς, όπου ορίζουν κέντημα ή εκτύπωση, θέση λογοτύπου και ποσότητα και επισυνάπτουν τα αρχεία του λογοτύπου τους. Η ιστοσελίδα είναι στα ελληνικά, με μαύρο, ασημί και χρυσό ύφος βασισμένο στο λογότυπο της εταιρείας.",
+                siteLink: "https://apeironemb.gr"
             }
         };
 
@@ -422,12 +443,14 @@
             document.getElementById('modalTitle').textContent = currentLang === 'gr' ? project.titleGr : project.title;
             document.getElementById('modalDescription').textContent = currentLang === 'gr' ? project.descriptionGr : project.description;
             
-            // Update GitHub link
+            // Update project link (GitHub repo, or the live website)
+            const projectUrl = project.siteLink || project.githubLink;
             const githubLink = document.getElementById('modalGithubLink');
-            githubLink.href = project.githubLink;
+            githubLink.textContent = project.siteLink ? (currentLang === 'gr' ? 'Site' : 'Live Site') : 'GitHub';
+            githubLink.href = projectUrl;
             githubLink.onclick = function(e) {
                 e.preventDefault();
-                window.open(project.githubLink, '_blank');
+                window.open(projectUrl, '_blank');
                 return false;
             };
             
