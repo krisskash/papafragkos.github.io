@@ -376,7 +376,7 @@
 
     <footer class="footer">
         <div class="container">
-            <p>&copy; <span id="footerYear">2026</span> Christos Papafragkos · <span lang="el">Χρήστος Παπαφράγκος</span>. All rights reserved.
+            <p>&copy; <span id="footerYear">2027</span> Christos Papafragkos · <span lang="el">Χρήστος Παπαφράγκος</span>. All rights reserved.
             <br>Hosted on GitHub Pages 
             </p>
         </div>
@@ -508,7 +508,7 @@
             });
         });
     </script>
-    <script>document.getElementById('footerYear').textContent = new Date().getFullYear();</script>
+    <script>document.getElementById('footerYear').textContent = Math.max(2027, new Date().getFullYear());</script>
     <script src="script.js" defer></script>
     <script type="module" src="ps3waves.js"></script>
 </body>
