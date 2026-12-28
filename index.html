@@ -478,7 +478,7 @@
         function closeProjectModal() {
             const modal = document.getElementById('projectModal');
             modal.style.display = 'none';
-            document.body.style.overflow = 'auto'; // Restore scrolling
+            document.body.style.overflow = ''; // Restore scrolling (keeps overflow-x: hidden from styles.css)
             const modalGif = document.getElementById('modalGif');
             modalGif.pause();
             modalGif.removeAttribute('src');
