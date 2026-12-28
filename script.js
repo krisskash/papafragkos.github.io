@@ -279,3 +279,15 @@ document.addEventListener('DOMContentLoaded', () => {
     // Initialize scroll-to-top button
     createScrollToTopButton();
 });
+
+// Phones: extend the footer colour while the page bounces past the end (see .footer-stretch)
+if (window.matchMedia('(max-width: 920px)').matches) {
+    const footerStretch = document.createElement('div');
+    footerStretch.className = 'footer-stretch';
+    footerStretch.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(footerStretch);
+    window.addEventListener('scroll', () => {
+        const past = window.scrollY + window.innerHeight - document.documentElement.scrollHeight;
+        footerStretch.style.height = past > 1 ? past + 1 + 'px' : '0';
+    }, { passive: true });
+}

@@ -2571,6 +2571,7 @@ section {
         transform: none;
         padding: 6px 12px;
         min-width: unset;
+        max-width: none; /* drop the desktop cap so the bar is centered */
         width: calc(100% - 20px);
         border-radius: 25px;
         box-sizing: border-box;
@@ -3197,5 +3198,24 @@ html.lite .modal {
     .skill-item {
         min-height: 56px;
         height: 56px;
+    }
+}
+
+/* Phones: when the page bounces past the end, the footer colour fills the space below it */
+@media (max-width: 920px) {
+    .footer {
+        background: rgb(25, 47, 56);
+        box-shadow: 0 100vh 0 100vh rgb(25, 47, 56); /* moves with the footer, adds no page height */
+        transform: translateZ(0);
+    }
+    .footer-stretch {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 0;
+        background: rgb(25, 47, 56);
+        pointer-events: none;
+        z-index: 1;
     }
 }
